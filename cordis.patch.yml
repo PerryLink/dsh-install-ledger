@@ -1,0 +1,7 @@
+# dsh-install-ledger bundle layer: register the install_ledger tool.
+- insert:
+    - id: dsh-install-ledger
+      name: dsh-install-ledger
+      config:
+        # Ledger path is derived from $DSH_HOME and the profile name.
+        profile: web

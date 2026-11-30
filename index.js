@@ -1,0 +1,80 @@
+/**
+ * dsh-install-ledger — install/upgrade provenance for a DSH profile.
+ *
+ * The tool records what is installed (bundle name, version, manifest hash,
+ * entry hash), chains each snapshot to the previous one, and exports it.
+ * Approval decisions belong to dsh-approval-ledger; this package records the
+ * installed artifact, not the approval UI.
+ */
+import { snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv } from './lib/ledger.mjs'
+
+export const name = 'dsh-install-ledger'
+export const inject = ['tools']
+
+const OUTPUT_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    ok: { type: 'boolean', required: true },
+    action: { type: 'string' },
+    record: { type: 'object' },
+    records: { type: 'array' },
+    entries: { type: 'array' },
+    valid: { type: 'boolean' },
+    error: { type: 'string' },
+  },
+}
+
+function makeTool() {
+  return {
+    name: 'install_ledger',
+    description: [
+      'Read or append the install/upgrade provenance ledger for a DSH profile (dsh-install-ledger).',
+      '',
+      'Actions: snapshot (append a hash-chained record), list (read records), verify (check the chain).',
+      'The record is the installed artifact — package name, version, manifest hash, entry hash —',
+      'not an approval decision.',
+    ].join('\n'),
+    parameters: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        action: { type: 'string', enum: ['snapshot', 'list', 'verify'], description: 'What to do.' },
+        profile: { type: 'string', description: 'Profile name, e.g. web.' },
+        out: { type: 'string', description: 'Ledger path. Defaults to $DSH_HOME/install-ledger/<profile>.jsonl.' },
+      },
+      required: ['action'],
+    },
+    output: {
+      schema: OUTPUT_SCHEMA,
+      render(_args, value) {
+        if (!value.ok) return [{ type: 'text', text: `install_ledger failed: ${value.error}` }]
+        if (value.valid !== undefined) return [{ type: 'text', text: `install_ledger: ${value.valid ? 'valid' : 'INVALID'} chain (${value.records?.length ?? 0} records)` }]
+        if (value.record) return [{ type: 'text', text: `install_ledger: snapshot ${value.record.hash.slice(0, 12)} (${value.record.bundles.length} bundles)` }]
+        return [{ type: 'text', text: `install_ledger: ${value.records?.length ?? 0} records` }]
+      },
+    },
+    async execute(args) {
+      try {
+        const action = args.action
+        const profile = typeof args.profile === 'string' && args.profile.trim() ? args.profile.trim() : 'web'
+        const out = typeof args.out === 'string' && args.out.trim() ? args.out.trim() : undefined
+        if (action === 'snapshot') return { ok: true, action, record: snapshot({ profile, out }) }
+        if (action === 'list') return { ok: true, action, records: readLedger({ profile, out }) }
+        if (action === 'verify') {
+          const records = readLedger({ profile, out })
+          return { ok: true, action, valid: verifyLedger(records), records }
+        }
+        throw new Error(`unknown action: ${action}`)
+      } catch (error) {
+        return { ok: false, error: String(error?.message ?? error) }
+      }
+    },
+  }
+}
+
+export function apply(ctx) {
+  ctx.effect(() => ctx.tools.register(makeTool()), 'dsh-install-ledger: install_ledger tool')
+}
+
+export { snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv }
