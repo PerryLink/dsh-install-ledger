@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible problem with dsh-install-ledger
+title: "[bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the exact command and output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package and DSH versions
+      placeholder: "dsh-install-ledger 0.1.0, DSH 0.2.3-alpha.3, Node 24.22.3"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A fixture, a session export, or a repository link.
+    validations:
+      required: true

@@ -5,6 +5,8 @@
 > **Status:** npm publication is pending. Install from GitHub:
 > `dsh plugin add github:PerryLink/dsh-install-ledger`.
 
+![dsh-install-ledger snapshot, verify and diff preview](docs/preview.svg)
+
 Install and upgrade provenance for DeepSeek Harness profiles.
 
 `dsh-approval-ledger` records **approval decisions**. This package records the

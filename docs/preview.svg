@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="286" viewBox="0 0 920 286" role="img" aria-label="dsh-install-ledger command preview">
+  <rect width="920" height="286" rx="12" fill="#0d1117"/>
+  <rect width="920" height="44" rx="12" fill="#161b22"/>
+  <rect y="32" width="920" height="12" fill="#161b22"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f56"/><circle cx="46" cy="22" r="6" fill="#ffbd2e"/><circle cx="68" cy="22" r="6" fill="#27c93f"/>
+  <text x="896" y="27" text-anchor="end" fill="#8b949e" font-family="ui-monospace, Menlo, monospace" font-size="12">dsh-install-ledger</text>
+  <g><text x="24" y="98" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">$ dsh-install-ledger snapshot --profile web</text>
+<text x="24" y="124" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">snapshot 9f2c41d8a7b3 (3 bundles)</text>
+<text x="24" y="150" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">$ dsh-install-ledger verify --profile web</text>
+<text x="24" y="176" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">VALID 1 records</text>
+<text x="24" y="202" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">$ dsh-install-ledger diff --from before.jsonl --to after.jsonl</text>
+<text x="24" y="228" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">added 0, removed 0, changed 1</text>
+<text x="24" y="254" fill="#d29922" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">  dsh-cite-verify: 0.2.3 -&gt; 0.2.4</text></g>
+</svg>
