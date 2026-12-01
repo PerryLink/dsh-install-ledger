@@ -1,31 +1,25 @@
-name: ci
+name: CI
 
-# Push/PR gate: the aggregate package.json `check` script is the single gate.
 on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  check:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 11.7.0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Install
-        run: pnpm install --frozen-lockfile
-      - name: Check
-        run: pnpm run check
+      - name: Unit tests
+        run: npm test
+      - name: Package dry-run
+        run: npm pack --dry-run
+      - name: Manifest sanity
+        run: |
+          node -e "const fs=require('fs');const p=require('./package.json');if(!p.name||!p.version)throw new Error('name/version');for(const f of ['README.md','LICENSE'])if(!fs.existsSync(f))throw new Error(f);if(p.dsh?.bundle?.patch&&!fs.existsSync(p.dsh.bundle.patch))throw new Error('patch missing');console.log('manifest ok')"
