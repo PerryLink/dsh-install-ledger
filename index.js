@@ -6,7 +6,7 @@
  * Approval decisions belong to dsh-approval-ledger; this package records the
  * installed artifact, not the approval UI.
  */
-import { snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv } from './lib/ledger.mjs'
+import { checkDrift, snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv } from './lib/ledger.mjs'
 
 export const name = 'dsh-install-ledger'
 export const inject = ['tools']
@@ -21,6 +21,7 @@ const OUTPUT_SCHEMA = {
     records: { type: 'array' },
     entries: { type: 'array' },
     valid: { type: 'boolean' },
+    drift: { type: 'object' },
     error: { type: 'string' },
   },
 }
@@ -39,7 +40,7 @@ function makeTool() {
       type: 'object',
       additionalProperties: false,
       properties: {
-        action: { type: 'string', enum: ['snapshot', 'list', 'verify'], description: 'What to do.' },
+        action: { type: 'string', enum: ['snapshot', 'list', 'verify', 'check'], description: 'What to do.' },
         profile: { type: 'string', description: 'Profile name, e.g. web.' },
         out: { type: 'string', description: 'Ledger path. Defaults to $DSH_HOME/install-ledger/<profile>.jsonl.' },
       },
@@ -65,6 +66,10 @@ function makeTool() {
           const records = readLedger({ profile, out })
           return { ok: true, action, valid: verifyLedger(records), records }
         }
+        if (action === 'check') {
+          const result = checkDrift({ profile, out })
+          return { ok: true, action, valid: result.clean, drift: result.diff }
+        }
         throw new Error(`unknown action: ${action}`)
       } catch (error) {
         return { ok: false, error: String(error?.message ?? error) }
@@ -77,4 +82,4 @@ export function apply(ctx) {
   ctx.effect(() => ctx.tools.register(makeTool()), 'dsh-install-ledger: install_ledger tool')
 }
 
-export { snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv }
+export { checkDrift, snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv }

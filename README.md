@@ -21,6 +21,7 @@ dsh-install-ledger snapshot --profile web
 dsh-install-ledger snapshot --profile web --json
 dsh-install-ledger list --profile web
 dsh-install-ledger verify --profile web
+dsh-install-ledger check --profile web
 dsh-install-ledger diff --from before.jsonl --to after.jsonl
 dsh-install-ledger export --profile web --format csv
 ```
@@ -35,7 +36,8 @@ The bundle registers `install_ledger`:
 { "action": "snapshot", "profile": "web" }
 ```
 
-Actions: `snapshot`, `list`, `verify`.
+Actions: `snapshot`, `list`, `verify`, `check`. `check` compares the current
+profile with the last record and exits 1 on drift; use it at startup or in CI.
 
 ## Record shape
 

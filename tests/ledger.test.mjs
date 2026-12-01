@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { diffSnapshots, exportCsv, readLedger, snapshot, verifyLedger } from '../lib/ledger.mjs'
+import { checkDrift, diffSnapshots, exportCsv, readLedger, snapshot, verifyLedger } from '../lib/ledger.mjs'
 
 async function fixture(version = '1.0.0') {
   const home = await mkdtemp(join(tmpdir(), 'dsh-install-ledger-'))
@@ -54,4 +54,17 @@ test('exportCsv has one row per bundle', async () => {
   const csv = exportCsv(readLedger({ profile: 'web', home }))
   assert.match(csv, /^ts,profile,host,bundle/)
   assert.match(csv, /dsh-hello/)
+})
+
+test('checkDrift is clean after a snapshot and reports a version change', async () => {
+  const home = await fixture()
+  snapshot({ profile: 'web', home })
+  assert.equal(checkDrift({ profile: 'web', home }).clean, true)
+  await writeFile(
+    join(home, 'profiles', 'web', 'node_modules', 'dsh-hello', 'package.json'),
+    JSON.stringify({ name: 'dsh-hello', version: '2.0.0', main: 'index.js' }),
+  )
+  const drift = checkDrift({ profile: 'web', home })
+  assert.equal(drift.clean, false)
+  assert.equal(drift.diff.changed[0].to, '2.0.0')
 })

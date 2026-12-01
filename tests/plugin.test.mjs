@@ -23,6 +23,8 @@ test('install_ledger snapshots and verifies a profile', async () => {
     assert.equal(snap.record.bundles.length, 1)
     const verify = await tool.execute({ action: 'verify', profile: 'web' })
     assert.equal(verify.valid, true)
+    const check = await tool.execute({ action: 'check', profile: 'web' })
+    assert.equal(check.valid, true)
   } finally {
     if (oldHome === undefined) delete process.env.DSH_HOME
     else process.env.DSH_HOME = oldHome

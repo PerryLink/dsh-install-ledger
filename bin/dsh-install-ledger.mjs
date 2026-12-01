@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 import { existsSync, writeFileSync } from 'node:fs'
-import { exportCsv, diffSnapshots, readLedger, snapshot, verifyLedger } from '../lib/ledger.mjs'
+import { checkDrift, exportCsv, diffSnapshots, readLedger, snapshot, verifyLedger } from '../lib/ledger.mjs'
 
 function usage() {
   return `Usage:
   dsh-install-ledger snapshot --profile web [--home DIR] [--out FILE] [--json]
   dsh-install-ledger list --profile web [--out FILE] [--json]
   dsh-install-ledger verify --profile web [--out FILE]
+  dsh-install-ledger check --profile web [--out FILE] [--json]
   dsh-install-ledger diff --from A.jsonl --to B.jsonl [--json]
   dsh-install-ledger export --profile web [--out FILE] [--format csv|json]
 `
@@ -53,6 +54,15 @@ function main() {
     const valid = verifyLedger(records)
     console.log(`${valid ? 'VALID' : 'INVALID'} ${records.length} records`)
     process.exit(valid ? 0 : 1)
+  }
+  if (command === 'check') {
+    const result = checkDrift({ profile, home: options.home, out: options.out })
+    if (options.json) console.log(JSON.stringify(result, null, 2))
+    else {
+      console.log(`${result.clean ? 'CLEAN' : 'DRIFT'} ${result.diff.added.length} added, ${result.diff.removed.length} removed, ${result.diff.changed.length} changed`)
+      for (const item of result.diff.changed) console.log(`  ${item.name}: ${item.from} -> ${item.to}`)
+    }
+    process.exit(result.clean ? 0 : 1)
   }
   if (command === 'diff') {
     if (!options.from || !options.to) throw new Error('diff needs --from and --to')
