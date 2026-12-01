@@ -1,5 +1,7 @@
 # dsh-install-ledger
 
+[![DSH compatibility](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/PerryLink/dsh-plugin-ci/main/compatibility/badge.json)](https://github.com/PerryLink/dsh-plugin-ci/blob/main/compatibility/README.md)
+
 Install and upgrade provenance for DeepSeek Harness profiles.
 
 `dsh-approval-ledger` records **approval decisions**. This package records the
