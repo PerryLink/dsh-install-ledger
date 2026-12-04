@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   publish:
+    if: vars.NPM_PUBLISH_ENABLED == 'true' && contains(github.ref_name, '.')
     runs-on: ubuntu-latest
     permissions:
       contents: write
