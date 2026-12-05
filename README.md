@@ -1,5 +1,7 @@
 # dsh-install-ledger
 
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+
 [![DSH compatibility](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/PerryLink/dsh-plugin-ci/main/compatibility/badge.json)](https://github.com/PerryLink/dsh-plugin-ci/blob/main/compatibility/README.md)
 
 > **Status:** npm publication is pending. Install from GitHub:
