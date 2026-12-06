@@ -1,3 +1,5 @@
+> **DEPRECATED / 已弃用（2026-12-06）**：本包保留仅为兼容；新用户请改用 [`dsh-policy-ledger`](https://github.com/PerryLink/dsh-policy-ledger)。本包已从插件列表默认隐藏。
+
 # dsh-install-ledger
 
 Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
