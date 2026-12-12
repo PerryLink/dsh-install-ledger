@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-12
+
+- Compatibility: keep the output schema inside the DeepSeek Harness 0.3.0-alpha.1 JSON-schema subset: `required` moved from the boolean `ok` property to the schema root (the Host rejects `required` on non-object schemas with JsonSchemaError at activation).
+
+
 ## [0.1.3] - 2026-12-12
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-alpha.1 and refresh the five-language README verification stamps; declared ranges are aligned to 0.3.0-alpha.1 (engines.dsh/peers only gain >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).

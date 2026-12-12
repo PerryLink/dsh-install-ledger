@@ -14,8 +14,9 @@ export const inject = ['tools']
 const OUTPUT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
+  required: ['ok'],
   properties: {
-    ok: { type: 'boolean', required: true },
+    ok: { type: 'boolean' },
     action: { type: 'string' },
     record: { type: 'object' },
     records: { type: 'array' },

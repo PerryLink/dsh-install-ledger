@@ -1,6 +1,6 @@
 {
   "name": "dsh-install-ledger",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Install and upgrade provenance ledger for DeepSeek Harness profiles: snapshots, diffs, hash chain and CSV/JSON export.",
   "type": "module",
   "main": "./index.js",
