@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-13
+
+### Changed
+
+- Images: add a **real DSH Web UI screenshot** of the installed plugin — the Plugins → Installed detail page captured from an isolated `DSH_HOME` (`dsh plugin --profile web add`, then `dsh web`), showing the name, version and the `1 total · 1 running` component status. The README links `docs/assets/dsh-install-ledger-plugins-card-2026-12-13.png`; the generated `docs/preview.svg` stays as a schematic preview. `capture.json` and `screenshots.json` record the real capture (command, selectors, assertions, SHA-256). No code/API change.
+
 ## [0.1.6] - 2026-12-13
 
 ### Changed

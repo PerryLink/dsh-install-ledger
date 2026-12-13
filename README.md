@@ -11,6 +11,14 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 ![dsh-install-ledger snapshot, verify and diff preview](https://raw.githubusercontent.com/PerryLink/dsh-install-ledger/main/docs/preview.svg)
 
+*Generated preview (a schematic render of the CLI snapshot/verify/diff output), kept for external deep links — not a screenshot.*
+
+**Real DSH Web UI screenshot** (captured on 2026-12-13 with `dsh web` after installing this package into an isolated `DSH_HOME` via `dsh plugin --profile web add`: the Plugins → Installed plugin detail page, showing the name, version and component status `1 total · 1 running`):
+
+![dsh-install-ledger real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name dsh-install-ledger, version v0.1.7 and component status 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-install-ledger/main/docs/assets/dsh-install-ledger-plugins-card-2026-12-13.png)
+
+*This image is a real DSH Web UI screenshot, not a render; the generated `docs/preview.svg` above is a schematic preview.*
+
 Install and upgrade provenance for DeepSeek Harness profiles.
 
 `dsh-approval-ledger` records **approval decisions**. This package records the

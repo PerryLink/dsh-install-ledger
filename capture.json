@@ -1,0 +1,49 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-install-ledger",
+  "kind": "real-dsh-web-ui",
+  "real": true,
+  "captured_at": "2026-12-13T23:11:08+08:00",
+  "host": {
+    "dsh_version": "0.3.0-rc.1",
+    "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+    "browser": "Chromium (Playwright 1.61.1) headless, --no-sandbox",
+    "viewport": "1440x900",
+    "device_scale_factor": 1
+  },
+  "install": {
+    "command": "DSH_HOME=<isolated mktemp dir> dsh plugin --profile web add --registry=https://registry.npmjs.org file:/mnt/d/Projects/dsh/plugins/dsh-install-ledger",
+    "flavor": "file: local path (pnpm copies the package into the isolated profile)",
+    "profile": "web",
+    "isolation": "fresh mktemp DSH_HOME per run; the root ~/.dsh is never written; the token is read from the server log and never echoed"
+  },
+  "serve": {
+    "command": "DSH_HOME=<same isolated dir> dsh web --no-open --port <port>"
+  },
+  "capture": {
+    "url": "http://127.0.0.1:3511/?token=<redacted>",
+    "selector_path": [
+      "button.CHBlSW_panelRow (text \"Plugins\")",
+      "[data-plugin-package=\"dsh-install-ledger\"]",
+      "detail page: .yiI2Ha_pageBody (scrolled 70px); .yiI2Ha_sectionHead .yiI2Ha_sectionCount"
+    ],
+    "screenshot": "docs/assets/dsh-install-ledger-plugins-card-2026-12-13.png",
+    "screenshot_sha256": "026e90e1b84bf8bd349dde50cb12a0798ef7c57f5c9220852468e1b5c01a4327"
+  },
+  "assertions": {
+    "installed_card_present": true,
+    "detail_page_url": "plugin dsh-install-ledger detail",
+    "display_name": "dsh-install-ledger",
+    "version_badge": "v0.1.7",
+    "components": "1 total · 1 running",
+    "current_version_text": "Current version | 0.1.7",
+    "components_total": 1,
+    "components_running": 1,
+    "png": "1440x900",
+    "png_bytes": 97916,
+    "page_errors": []
+  },
+  "screenshots": [
+    "docs/assets/dsh-install-ledger-plugins-card-2026-12-13.png"
+  ]
+}
