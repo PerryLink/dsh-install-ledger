@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict'
+import { execFile } from 'node:child_process'
 import { mkdtemp, mkdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
+import { promisify } from 'node:util'
 import { checkDrift, diffSnapshots, exportCsv, readLedger, snapshot, verifyLedger } from '../lib/ledger.mjs'
+
+const execFileAsync = promisify(execFile)
 
 async function fixture(version = '1.0.0') {
   const home = await mkdtemp(join(tmpdir(), 'dsh-install-ledger-'))
@@ -37,6 +41,41 @@ test('verify detects tampering', async () => {
   assert.equal(verifyLedger(records), true)
   records[0].bundles[0].version = '9.9.9'
   assert.equal(verifyLedger(records), false)
+})
+
+test('missing bundles are recorded as missing while in-box bundles are not', async () => {
+  const home = await fixture()
+  const profilePackage = join(home, 'profiles', 'web', 'package.json')
+  await writeFile(
+    profilePackage,
+    JSON.stringify({ name: 'dsh-profile-web', dsh: { profile: { bundles: ['dsh-hello', 'dsh-absent', '@deepseek-ai/dsh-base'] } } }),
+  )
+  const record = snapshot({ profile: 'web', home })
+  const byName = Object.fromEntries(record.bundles.map((bundle) => [bundle.name, bundle]))
+  assert.equal(byName['dsh-hello'].missing, false)
+  assert.equal(byName['dsh-absent'].missing, true)
+  assert.equal(byName['dsh-absent'].inBox, false)
+  assert.equal(byName['@deepseek-ai/dsh-base'].missing, false)
+  assert.equal(byName['@deepseek-ai/dsh-base'].inBox, true)
+})
+
+test('concurrent cross-process snapshots keep one valid hash chain', async () => {
+  const home = await fixture()
+  const ledgerUrl = new URL('../lib/ledger.mjs', import.meta.url).href
+  const script = `import { snapshot } from ${JSON.stringify(ledgerUrl)}; snapshot({ profile: 'web', home: ${JSON.stringify(home)} });`
+  await Promise.all([
+    execFileAsync(process.execPath, ['--input-type=module', '-e', script]),
+    execFileAsync(process.execPath, ['--input-type=module', '-e', script]),
+  ])
+  const records = readLedger({ profile: 'web', home })
+  assert.equal(records.length, 2)
+  assert.equal(records[1].prev, records[0].hash)
+  assert.equal(verifyLedger(records), true)
+})
+
+test('an empty or absent ledger is not reported as a valid chain', () => {
+  assert.equal(verifyLedger([]), false)
+  assert.equal(verifyLedger(null), false)
 })
 
 test('diff reports version changes', async () => {
