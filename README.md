@@ -2,7 +2,7 @@
 
 # dsh-install-ledger
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [![DSH compatibility](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/PerryLink/dsh-plugin-ci/main/compatibility/badge.json)](https://github.com/PerryLink/dsh-plugin-ci/blob/main/compatibility/README.md)
 
@@ -15,7 +15,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 **Real DSH Web UI screenshot** (captured on 2026-12-13 with `dsh web` after installing this package into an isolated `DSH_HOME` via `dsh plugin --profile web add`: the Plugins → Installed plugin detail page, showing the name, version and component status `1 total · 1 running`):
 
-![dsh-install-ledger real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name dsh-install-ledger, version v0.1.7 and component status 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-install-ledger/main/docs/assets/dsh-install-ledger-plugins-card-2026-12-13.png)
+![dsh-install-ledger real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name dsh-install-ledger, version v0.1.8 and component status 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-install-ledger/main/docs/assets/dsh-install-ledger-plugins-card-2026-12-13.png)
 
 *This image is a real DSH Web UI screenshot, not a render; the generated `docs/preview.svg` above is a schematic preview.*
 
@@ -84,7 +84,7 @@ MIT
 
 ## 兼容性
 
-- DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
+- DeepSeek Harness：`dsh-v0.3.0-rc.4`（2026-12-18 验证）
 - Node 与运行时要求：见 `package.json#engines`；宿主契约见 `docs/compatibility.md`
 
 
