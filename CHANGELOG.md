@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-21
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 ## [0.1.9] - 2026-12-19
 
 - **Trusted Publishing verification release**: 本版仅版本号/文档更新，无代码或依赖变更；用于验证 npm Trusted Publisher（OIDC）配置生效并生成 provenance。
