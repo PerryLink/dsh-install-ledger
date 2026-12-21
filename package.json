@@ -50,5 +50,9 @@
   "author": {
     "name": "PerryLink",
     "url": "https://github.com/PerryLink"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-install-ledger#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-install-ledger/issues"
   }
 }
