@@ -11,7 +11,7 @@ English | [简体中文](README-zh.md)
 ![dsh-install-ledger registered in the DeepSeek Harness Web UI](docs/assets/dsh-install-ledger-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · MIT · Zero runtime dependencies
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -106,6 +106,6 @@ No. It was deprecated on `2026-12-06`; use [`dsh-policy-ledger`](https://github.
 pnpm test
 ```
 
-Licensed under the [MIT](LICENSE) License.
+Licensed under the [Apache-2.0](LICENSE) License.
 
 <!-- automd:footer -->

@@ -11,7 +11,7 @@
 ![dsh-install-ledger 在 DeepSeek Harness 插件界面中的注册卡片](docs/assets/dsh-install-ledger-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · MIT · 零运行时依赖
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 零运行时依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -106,6 +106,6 @@ dsh plugin add github:PerryLink/dsh-install-ledger
 pnpm test
 ```
 
-本项目基于 [MIT](LICENSE) 许可证开源。
+本项目基于 [Apache-2.0](LICENSE) 许可证开源。
 
 <!-- automd:footer -->
