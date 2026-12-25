@@ -6,7 +6,7 @@
  * Approval decisions belong to dsh-approval-ledger; this package records the
  * installed artifact, not the approval UI.
  */
-import { checkDrift, snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv } from './lib/ledger.mjs'
+import { INSTALL_LEDGER_SCHEMA, checkDrift, snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv } from './lib/ledger.mjs'
 
 export const name = 'dsh-install-ledger'
 export const inject = ['tools']
@@ -17,6 +17,7 @@ const OUTPUT_SCHEMA = {
   required: ['ok'],
   properties: {
     ok: { type: 'boolean' },
+    schema: { type: 'string' },
     action: { type: 'string' },
     record: { type: 'object' },
     records: { type: 'array' },
@@ -61,19 +62,19 @@ function makeTool() {
         const action = args.action
         const profile = typeof args.profile === 'string' && args.profile.trim() ? args.profile.trim() : 'web'
         const out = typeof args.out === 'string' && args.out.trim() ? args.out.trim() : undefined
-        if (action === 'snapshot') return { ok: true, action, record: snapshot({ profile, out }) }
-        if (action === 'list') return { ok: true, action, records: readLedger({ profile, out }) }
+        if (action === 'snapshot') return { ok: true, schema: INSTALL_LEDGER_SCHEMA, action, record: snapshot({ profile, out }) }
+        if (action === 'list') return { ok: true, schema: INSTALL_LEDGER_SCHEMA, action, records: readLedger({ profile, out }) }
         if (action === 'verify') {
           const records = readLedger({ profile, out })
-          return { ok: true, action, valid: verifyLedger(records), records }
+          return { ok: true, schema: INSTALL_LEDGER_SCHEMA, action, valid: verifyLedger(records), records }
         }
         if (action === 'check') {
           const result = checkDrift({ profile, out })
-          return { ok: true, action, valid: result.clean, drift: result.diff }
+          return { ok: true, schema: INSTALL_LEDGER_SCHEMA, action, valid: result.clean, drift: result.diff }
         }
         throw new Error(`unknown action: ${action}`)
       } catch (error) {
-        return { ok: false, error: String(error?.message ?? error) }
+        return { ok: false, schema: INSTALL_LEDGER_SCHEMA, error: String(error?.message ?? error) }
       }
     },
   }
@@ -83,4 +84,4 @@ export function apply(ctx) {
   ctx.effect(() => ctx.tools.register(makeTool()), 'dsh-install-ledger: install_ledger tool')
 }
 
-export { checkDrift, snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv }
+export { INSTALL_LEDGER_SCHEMA, checkDrift, snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv }
