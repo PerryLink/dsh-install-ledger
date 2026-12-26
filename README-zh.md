@@ -37,7 +37,7 @@ dsh-install-ledger check --profile web
 作为 DSH 插件安装（注册 `install_ledger` 运行时工具）：
 
 ```bash
-dsh plugin add github:PerryLink/dsh-install-ledger
+dsh plugin --profile <name> add github:PerryLink/dsh-install-ledger
 ```
 
 ## 核心能力

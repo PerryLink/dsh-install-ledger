@@ -37,7 +37,7 @@ dsh-install-ledger check --profile web
 To install as a DSH bundle (exposing the `install_ledger` runtime tool):
 
 ```bash
-dsh plugin add github:PerryLink/dsh-install-ledger
+dsh plugin --profile <name> add github:PerryLink/dsh-install-ledger
 ```
 
 ## Core Capabilities
