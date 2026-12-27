@@ -28,7 +28,14 @@ const OUTPUT_SCHEMA = {
   },
 }
 
-function makeTool() {
+function mergeSignals(fiberSignal, execSignal) {
+  const signals = [fiberSignal, execSignal].filter(Boolean)
+  if (signals.length === 0) return undefined
+  if (signals.length === 1) return signals[0]
+  return typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
+}
+
+function makeTool(fiberSignal) {
   return {
     name: 'install_ledger',
     description: [
@@ -38,6 +45,7 @@ function makeTool() {
       'The record is the installed artifact — package name, version, manifest hash, entry hash —',
       'not an approval decision.',
     ].join('\n'),
+    isConcurrencySafe: (args) => args?.action !== 'snapshot',
     parameters: {
       type: 'object',
       additionalProperties: false,
@@ -57,8 +65,10 @@ function makeTool() {
         return [{ type: 'text', text: `install_ledger: ${value.records?.length ?? 0} records` }]
       },
     },
-    async execute(args) {
+    async execute(args, exec) {
       try {
+        const signal = mergeSignals(fiberSignal, exec?.signal)
+        if (signal?.aborted) return { ok: false, schema: INSTALL_LEDGER_SCHEMA, error: 'install_ledger aborted' }
         const action = args.action
         const profile = typeof args.profile === 'string' && args.profile.trim() ? args.profile.trim() : 'web'
         const out = typeof args.out === 'string' && args.out.trim() ? args.out.trim() : undefined
@@ -81,7 +91,9 @@ function makeTool() {
 }
 
 export function apply(ctx) {
-  ctx.effect(() => ctx.tools.register(makeTool()), 'dsh-install-ledger: install_ledger tool')
+  const fiberSignal = ctx?.fiber?.signal
+  if (fiberSignal?.aborted) return
+  ctx.effect(() => ctx.tools.register(makeTool(fiberSignal)), 'dsh-install-ledger: install_ledger tool')
 }
 
 export { INSTALL_LEDGER_SCHEMA, checkDrift, snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv }
