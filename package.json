@@ -63,5 +63,8 @@
   "homepage": "https://github.com/PerryLink/dsh-install-ledger#readme",
   "bugs": {
     "url": "https://github.com/PerryLink/dsh-install-ledger/issues"
+  },
+  "peerDependencies": {
+    "@perrylink/dsh-core": "^0.1.0"
   }
 }

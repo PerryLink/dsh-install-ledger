@@ -7,6 +7,7 @@
  * installed artifact, not the approval UI.
  */
 import { INSTALL_LEDGER_SCHEMA, checkDrift, snapshot, verifyLedger, readLedger, diffSnapshots, exportCsv } from './lib/ledger.mjs'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'dsh-install-ledger'
 export const inject = ['tools']
@@ -88,7 +89,7 @@ function makeTool(fiberSignal) {
 
 export function apply(ctx) {
   const fiberSignal = ctx?.fiber?.signal
-  if (ctx?.fiber?.isDisposed || fiberSignal?.aborted) return
+  if (!isFiberLive(ctx)) return
   ctx.effect(() => ctx.tools.register(makeTool(fiberSignal)), 'dsh-install-ledger: install_ledger tool')
 }
 
