@@ -1,7 +1,5 @@
 # dsh-install-ledger
 
-[简体中文](README.md) · [English](README-en.md)
-
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 English | [简体中文](README-zh.md)
@@ -13,7 +11,7 @@ English | [简体中文](README-zh.md)
 ![dsh-install-ledger registered in the DeepSeek Harness Web UI](docs/assets/dsh-install-ledger-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC default mode compatible) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -21,9 +19,9 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### Try This First
 
-> 使用 dsh-install-ledger 对当前工作区执行一次快速检查并输出结构化摘要。
+> Run `install_ledger` to snapshot and verify bundle provenance for the `web` profile.
 
 ## Overview
 
@@ -83,8 +81,8 @@ Ledgers default to `$DSH_HOME/install-ledger/<profile>.jsonl`, and the package d
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (compatible with `0.4.1-alpha.1` PTC default mode)
+- **Node.js**: `^24.22.3 || >=26.13.1`
 - **Runtime dependencies**: Zero
 
 ## Extensions & Advanced Usage
@@ -120,3 +118,4 @@ Licensed under the [Apache-2.0](LICENSE) License.
 ### 从 DSH Desktop 市场安装
 
 所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+<!-- /automd:footer -->

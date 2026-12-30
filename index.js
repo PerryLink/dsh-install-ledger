@@ -28,11 +28,8 @@ const OUTPUT_SCHEMA = {
   },
 }
 
-function mergeSignals(fiberSignal, execSignal) {
-  const signals = [fiberSignal, execSignal].filter(Boolean)
-  if (signals.length === 0) return undefined
-  if (signals.length === 1) return signals[0]
-  return typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
+function isAborted(fiberSignal, execSignal) {
+  return Boolean(fiberSignal?.aborted || execSignal?.aborted)
 }
 
 function makeTool(fiberSignal) {
@@ -67,8 +64,7 @@ function makeTool(fiberSignal) {
     },
     async execute(args, exec) {
       try {
-        const signal = mergeSignals(fiberSignal, exec?.signal)
-        if (signal?.aborted) return { ok: false, schema: INSTALL_LEDGER_SCHEMA, error: 'install_ledger aborted' }
+        if (isAborted(fiberSignal, exec?.signal)) return { ok: false, schema: INSTALL_LEDGER_SCHEMA, error: 'install_ledger aborted' }
         const action = args.action
         const profile = typeof args.profile === 'string' && args.profile.trim() ? args.profile.trim() : 'web'
         const out = typeof args.out === 'string' && args.out.trim() ? args.out.trim() : undefined
@@ -92,7 +88,7 @@ function makeTool(fiberSignal) {
 
 export function apply(ctx) {
   const fiberSignal = ctx?.fiber?.signal
-  if (fiberSignal?.aborted) return
+  if (ctx?.fiber?.isDisposed || fiberSignal?.aborted) return
   ctx.effect(() => ctx.tools.register(makeTool(fiberSignal)), 'dsh-install-ledger: install_ledger tool')
 }
 
