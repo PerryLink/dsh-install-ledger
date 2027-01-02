@@ -1,66 +1,83 @@
+<div align="center">
+
 # dsh-install-ledger
 
-[![npm version](https://img.shields.io/npm/v/dsh-install-ledger?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-install-ledger)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-install-ledger?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-install-ledger?ref=badge)
+**Hash-chained install and upgrade provenance ledger for DeepSeek Harness profiles: records bundle snapshots, detects drift, verifies SHA-256 chain integrity, and exports CSV/JSON.**
 
-[简体中文](README.md) · [English](README-en.md)
+[简体中文](README.md) | **English** | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-**Install and upgrade provenance ledger for DeepSeek Harness profiles: snapshots, diffs, hash chain and CSV/JSON export.**
+`v0.1.13` · DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · [Apache-2.0](LICENSE) · [Market Details](docs/MARKET-en.md)
 
-<!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
-<!-- /automd:compat -->
+</div>
 
-> Community plugin maintained by PerryLink (not affiliated with DeepSeek).
+> **DEPRECATED (`2026-12-06`)**: This package is retained for compatibility only and is hidden from default plugin lists (`listedByDefault: false`). New users should adopt **`dsh-policy-ledger`** as the unified successor.
+
+`dsh-install-ledger` (Cordis row ID `perrylink-install-ledger`) captures bundle names, versions, `manifestHash`, `entryHash`, and `missing: true` markers across DeepSeek Harness profile upgrades, chaining each JSONL record via SHA-256 for tamper-evident verification, drift detection, and CSV/JSON export.
 
 ## Quick Start
 
-1. Install in your DSH profile:
+1. Record, verify, and check snapshots from the CLI:
+
+```bash
+dsh-install-ledger snapshot --profile web
+dsh-install-ledger verify --profile web
+dsh-install-ledger check --profile web
+```
+
+2. To install as a DSH bundle exposing `install_ledger` (compatibility maintenance only; new setups should use `dsh-policy-ledger`):
 
 ```bash
 dsh plugin --profile <name> add dsh-install-ledger
 ```
 
-2. Verify the plugin is mounted:
+3. Try this first prompt:
 
-```bash
-# macOS / Linux
-dsh --profile <name> --dump-config | grep -A4 'perrylink-install-ledger'
-# Windows PowerShell
-dsh --profile <name> --dump-config | Select-String 'perrylink-install-ledger' -Context 0,4
+> Run `install_ledger` to snapshot and verify bundle provenance for the `web` profile.
+
+## Core Capabilities
+
+- **Tamper-evident hash chain**: Links each JSONL record via `hash = sha256(prev + canonical(base))`; `verify` fails on tampered or reordered lines.
+- **Artifact-level provenance**: Records bundle name, version, `manifestHash`, `entryHash`, and explicit `missing: true` flags for declared bundles absent from `node_modules`.
+- **Drift detection (`check`)**: Compares the live profile against the latest recorded snapshot and exits with status `1` on drift.
+- **Release diff & export**: Diffs two JSONL ledgers (`diff`), exports to CSV/JSON (`export`), and registers the in-DSH `install_ledger` tool.
+
+## Commands, Tools & UI
+
+| Surface | Name | Purpose |
+| --- | --- | --- |
+| CLI | `dsh-install-ledger snapshot / list / verify / check` | Record snapshots, list history, verify hash chain, and detect profile drift |
+| CLI | `dsh-install-ledger diff / export` | Diff two JSONL files or export ledger records to CSV/JSON |
+| Agent tool | `install_ledger` | Invoke `snapshot`, `list`, `verify`, or `check` for a profile inside DSH |
+
+See [docs/configuration.md](docs/configuration.md) for full CLI flags and JSONL record schema.
+
+## Configuration
+
+Ledgers default to `$DSH_HOME/install-ledger/<profile>.jsonl` with `listedByDefault: false` in `package.json`; configure the default profile in `cordis.patch.yml`:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `profile` | `web` | Default DSH profile name used by the `install_ledger` runtime tool |
+
+```yaml
+- insert:
+    - id: perrylink-install-ledger
+      name: dsh-install-ledger
+      config:
+        profile: web
 ```
 
-3. Uninstall anytime:
+## Security Boundaries & Compatibility
 
-```bash
-dsh plugin --profile <name> remove dsh-install-ledger
-```
-
-### Try this first after install
-
-> Use dsh-install-ledger to run a quick dry-run check on my current workspace and summarize the results.
-
-### Install from DSH Desktop Marketplace
-
-Browse all PerryLink plugins inside DSH Desktop: **Marketplace -> Sources -> Add Source -> paste** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **-> Select**. Installation still goes through npm identity verification and your confirmation.
-
-## Capabilities
-
-- **Declared Capabilities**: `tools:register`
-- **DSH 0.4.0-rc.1 Ready**: Uses Cordis 4.x lifecycle management, cancellation propagation, and strict schema validation.
-
-## Permissions & Security Boundary
-
-- **Declared Capabilities**: `tools:register`
-- **Local-First Execution**: Runs inside your local DeepSeek Harness runtime with zero telemetry sent to PerryLink.
-- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25 || >=26.13.1`.
+- **Read-only toward `node_modules`**: Never downloads, installs, or modifies bundles; only snapshots installed artifacts.
+- **Artifact provenance only**: Does not record human approval decisions; missing bundles are recorded explicitly with `missing: true`.
+- **Compatibility & migration**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `^24.22.3 || >=26.13.1`, zero runtime dependencies. Deprecated on `2026-12-06`; migrate to `dsh-policy-ledger` (see [docs/family.md](docs/family.md)).
 
 ## Development & License
 
 ```bash
 pnpm install
-pnpm test
+pnpm run check
 ```
 
-Released under the Apache-2.0 License.
+Licensed under [Apache-2.0](LICENSE). See [docs/MARKET-en.md](docs/MARKET-en.md) and [docs/MARKET-zh.md](docs/MARKET-zh.md) for market details.

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Install Provenance Ledger (Deprecated)",
+    "description": "Hash-chained install and upgrade provenance ledger for DeepSeek Harness profiles (DEPRECATED 2026-12-06; new users should migrate to dsh-policy-ledger): snapshots, drift checks, chain verify, and CSV/JSON export.",
+    "detail": "docs/MARKET-en.md"
+  }
+}

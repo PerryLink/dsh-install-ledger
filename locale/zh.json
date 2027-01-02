@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "插件安装溯源台账（已弃用，兼容保留）",
+    "description": "面向 DeepSeek Harness profile 的哈希链安装与升级溯源台账（2026-12-06 起已弃用，建议新用户迁移至 dsh-policy-ledger）：记录插件快照、检测漂移、校验哈希链并导出 CSV/JSON。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}
